@@ -182,7 +182,7 @@ IPGEO_COUNTRY_REDIRECTS={"US":"/us","GB":"/uk","DE":"/de"}
 IPGEOLOCATION_API_KEY=your_api_key_here
 IPGEO_BLOCK_VPN=true
 IPGEO_BLOCK_TOR=true
-IPGEO_THREAT_SCORE_BLOCK_THRESHOLD=75
+IPGEO_THREAT_SCORE_BLOCK_THRESHOLD=80
 ```
 
 ### Step 5. Read the data in your application
