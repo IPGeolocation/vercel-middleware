@@ -722,12 +722,12 @@ No. Geolocation headers, country allow and block lists, and country redirects al
 
 <details>
 <summary><strong>How many credits does each request cost?</strong></summary>
-An uncached lookup costs 1 credit with no security rules active, and 3 credits with any of them active, because the security module adds 2 credits to the base lookup. A cached lookup costs nothing. With the default 60-second cache, a visitor who loads ten pages in a minute costs one lookup on that edge isolate. The exact charge for a request is returned in the `X-Credits-Charged` header, which the middleware reports at debug log level.
+An uncached lookup costs 1 credit with no security rules active, and 3 credits with any of them active, because the security module adds 2 credits to the base lookup. A cached lookup costs nothing. With the default 60-second cache, a visitor who loads ten pages in a minute costs one lookup on that runtime instance. The exact charge for a request is returned in the `X-Credits-Charged` header, which the middleware reports at debug log level.
 </details>
 
 <details>
 <summary><strong>How much latency does this add?</strong></summary>
-A cached lookup adds no network call. An uncached lookup adds one API round trip from the edge region, bounded by `IPGEO_TIMEOUT_MS`, which defaults to 3 seconds. During an API incident, the circuit breaker stops the middleware from spending that timeout on every request.
+A cached lookup adds no network call. An uncached lookup adds one API round trip from wherever the middleware runs, bounded by `IPGEO_TIMEOUT_MS`, which defaults to 3 seconds. During an API incident, the circuit breaker stops the middleware from spending that timeout on every request.
 </details>
 
 <details>
@@ -752,7 +752,7 @@ Either no usable client IP was present, or the lookup did not complete. In both 
 
 <details>
 <summary><strong>Is the cache shared between requests and regions?</strong></summary>
-The cache lives in memory inside one edge isolate, so it is shared by the requests that isolate serves and is not shared across regions or across a new deployment. That is the correct trade-off for middleware, where an external cache would add the latency the cache is meant to remove. Raise `IPGEO_CACHE_TTL_MS` if you want fewer lookups per isolate.
+The cache lives in memory inside one runtime instance (an edge isolate with `middleware.ts` on the Edge runtime, a Node.js instance with `proxy.ts`), so it is shared by the requests that instance serves and is not shared across instances, regions or a new deployment. That is the correct trade-off for middleware, where an external cache would add the latency the cache is meant to remove. Raise `IPGEO_CACHE_TTL_MS` if you want fewer lookups per instance.
 </details>
 
 <details>
