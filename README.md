@@ -12,7 +12,7 @@ Next.js middleware runs before a request is routed to a page, a Route Handler or
 
 This package handles both jobs. Set an API key, and every request that matches your matcher carries headers such as `x-ipgeo-country`, `x-ipgeo-city` and `x-ipgeo-timezone`. Switch on a rule, and traffic from a blocked country, a VPN, a Tor exit node or an IP with a high threat score is stopped before it reaches your pages.
 
-### What You Can Do with It
+### What you can do with it
 
 | Capability | Description |
 |---|---|
@@ -32,7 +32,7 @@ This package handles both jobs. Set an API key, and every request that matches y
 | Circuit breaker | Lookups pause during an API incident instead of adding latency to every request |
 | Fail open or fail closed | Choose availability or enforcement when a lookup cannot complete |
 
-### How a Request Flows
+### How a request flows
 
 1. A request reaches the Vercel edge network and matches the middleware matcher.
 2. Inbound headers that use your geo prefix are removed, so a visitor cannot forge them.
@@ -49,7 +49,7 @@ Repeat visitors within the cache window add no network latency and cost no credi
 - Node.js 18 or later for local development, or Node.js 20.9 or later with Next.js 16
 - An [IPGeolocation.io API key](https://app.ipgeolocation.io/signup)
 
-### Which Plan Do You Need
+### Which plan do you need
 
 The base lookup, which returns country, region, city, coordinates, time zone, currency and ASN, works on the free plan. The free plan includes 1,000 credits a day, reset at 00:00 UTC.
 
@@ -78,7 +78,7 @@ pnpm add ipgeolocation-vercel-middleware
 
 ## Quick Start
 
-### Step 1. Add Your API Key
+### Step 1. Add your API key
 
 Create `.env.local` in your project root:
 
@@ -88,7 +88,7 @@ IPGEOLOCATION_API_KEY=your_api_key_here
 
 Add the same variable in your Vercel project under **Settings > Environment Variables** for Production, Preview and Development.
 
-### Step 2. Create the Middleware File
+### Step 2. Create the middleware file
 
 On Next.js 13, 14 and 15, create `middleware.ts` in your project root, next to `app/` or `pages/`:
 
@@ -122,7 +122,7 @@ Declare `config` in your own file rather than re-exporting it from the package. 
 
 The matcher above skips Next.js internals and files with a static extension. Every path you exclude is a lookup you do not pay for.
 
-### Step 3. Add a Block Page
+### Step 3. Add a block page
 
 Only needed if you use country or security rules with the default block mode. Create `app/blocked/page.tsx`:
 
@@ -156,7 +156,7 @@ On Next.js 13 and 14, `searchParams` is a plain object rather than a promise, so
 
 If you would rather not create a page at all, set `IPGEO_BLOCK_MODE=deny` and the middleware answers with a plain HTTP 403.
 
-### Step 4. Switch on the Rules You Want
+### Step 4. Switch on the rules you want
 
 Everything is configured through environment variables. A few common starting points:
 
@@ -185,7 +185,7 @@ IPGEO_BLOCK_TOR=true
 IPGEO_THREAT_SCORE_BLOCK_THRESHOLD=80
 ```
 
-### Step 5. Read the Data in Your Application
+### Step 5. Read the data in your application
 
 ```tsx
 // app/page.tsx
@@ -202,7 +202,7 @@ export default async function Page() {
 
 On Next.js 13 and 14, `headers()` is synchronous, so drop the `await`.
 
-### Step 6. Check That It Works
+### Step 6. Check that it works
 
 Run `next dev` and open the site. Locally, there is no edge network in front of you, so the request arrives from `127.0.0.1`, which the API cannot resolve. The middleware recognizes a private address and passes the request through without spending a credit, which means no headers are set. To see real data locally, send a public address yourself:
 
@@ -212,7 +212,7 @@ curl -H 'x-forwarded-for: 91.128.103.196' http://localhost:3000/
 
 Set `IPGEO_LOG_LEVEL=debug` while you are setting things up and the middleware reports each lookup, each cache hit and the credits charged. Move back to the default `warn` afterward.
 
-## Reading Geolocation Data in Your Application
+## Reading geolocation data in your application
 
 The middleware attaches the data to the request, so any part of your application can read it without a second API call.
 
@@ -258,7 +258,7 @@ export async function getServerSideProps({ req }) {
 }
 ```
 
-### Forwarded Headers
+### Forwarded headers
 
 A header is set only when the API returned a value for it, so a missing header means the data was not available rather than an empty string. The security headers appear only when a security rule is active, because that is the only time the module is requested.
 
@@ -308,7 +308,7 @@ Every setting is an environment variable, so you can change behavior per environ
 |---|---|
 | `IPGEOLOCATION_API_KEY` | Your API key. When it is missing, the middleware passes every request through untouched. |
 
-### Country Controls
+### Country controls
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
@@ -321,7 +321,7 @@ Every setting is an environment variable, so you can change behavior per environ
 | `IPGEO_REDIRECT_STATUS` | number | `307` | One of `301`, `302`, `307`, `308` |
 | `IPGEO_REDIRECT_SKIP_COOKIE` | string | empty | Name of a cookie that switches redirects off for that visitor |
 
-### Security Controls
+### Security controls
 
 Each of these needs the security module, which requires a paid plan and raises an uncached lookup from 1 credit to 3.
 
@@ -341,7 +341,7 @@ Each of these needs the security module, which requires a paid plan and raises a
 | `IPGEO_THREAT_SCORE_BLOCK_THRESHOLD` | number | disabled | Block at or above this score, 0 to 100 |
 | `IPGEO_REQUIRE_SECURITY` | boolean | `false` | Block when a security rule is active but the API returned no security data |
 
-### Blocking Behavior
+### Blocking behavior
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
@@ -361,7 +361,7 @@ Each of these needs the security module, which requires a paid plan and raises a
 | `IPGEO_BYPASS_IPS` | CSV | empty | Addresses that skip every check |
 | `IPGEO_BYPASS_TOKEN` | string | empty | A request carrying `x-ipgeo-bypass-token` with this value skips every check |
 
-### Headers, Network and Logging
+### Headers, network and logging
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
@@ -378,9 +378,9 @@ Each of these needs the security module, which requires a paid plan and raises a
 | `IPGEO_TRUSTED_PROXY_COUNT` | number | `0` | Number of proxies you operate in front of the application |
 | `IPGEO_LOG_LEVEL` | enum | `warn` | `silent`, `error`, `warn`, `info` or `debug` |
 
-## Blocking Behavior in Detail
+## Blocking behavior in detail
 
-### Block Modes
+### Block modes
 
 `redirect` sends a 307 to `IPGEO_BLOCK_PATH` with the reason as a query parameter. The visitor sees the block URL in the address bar, and your block page can explain what happened. This is the default.
 
@@ -390,7 +390,7 @@ Each of these needs the security module, which requires a paid plan and raises a
 
 Every block response carries `x-ipgeo-block-reason` and `cache-control: no-store`, so a shared cache cannot serve one visitor's decision to another.
 
-### Block Reasons
+### Block reasons
 
 The reason appears in the `reason` query parameter and in the `x-ipgeo-block-reason` header.
 
@@ -404,13 +404,13 @@ The reason appears in the `reason` query parameter and in the `x-ipgeo-block-rea
 | `security_unavailable` | A security rule is active, the API returned no security data, and `IPGEO_REQUIRE_SECURITY` is on |
 | `middleware_error` | An unexpected error occurred and `IPGEO_FAIL_CLOSED` is on |
 
-### Fail Open and Fail Closed
+### Fail open and fail closed
 
 By default a failed lookup lets the request through. An API incident, a timeout or an exhausted quota then costs you enforcement rather than availability. Set `IPGEO_FAIL_CLOSED=true` when the rules matter more than uptime, for example on a licensing or compliance boundary.
 
 A private or malformed address is not treated as a failure. Those requests pass through even in fail closed mode, because blocking them would break local development and internal health checks.
 
-## Country Redirects
+## Country redirects
 
 ```bash
 IPGEO_COUNTRY_REDIRECTS={"US":"/us","GB":"/uk","DE":"/de"}
@@ -428,7 +428,7 @@ Rules that keep the feature predictable:
 
 For a visible way out, set `IPGEO_REDIRECT_SKIP_COOKIE=ipgeo_no_redirect`, then have a "stay on this site" link set that cookie.
 
-## Composing with Your Own Middleware
+## Composing with your own middleware
 
 Next.js allows one middleware file per project, so this package exposes the decision rather than only the finished response.
 
@@ -503,7 +503,7 @@ export const middleware = createIpGeoMiddleware({
 
 These two snippets show only the function. Add the same `config` export as in the Quick Start to the file, or the middleware runs on every request, static files included.
 
-## Client IP Resolution
+## Client IP resolution
 
 The middleware reads the first of these headers that carries a usable address: `x-vercel-forwarded-for`, `x-forwarded-for`, `x-real-ip`, `cf-connecting-ip`, `true-client-ip`. Values are validated before use, and ports, bracketed IPv6, IPv4 mapped IPv6 such as `::ffff:203.0.113.10` and zone indexes are all normalized.
 
@@ -513,7 +513,7 @@ On Vercel, the platform sets `x-forwarded-for` from the real connection and does
 
 If you run your own reverse proxy in front of the application, set `IPGEO_TRUSTED_PROXY_COUNT` to the number of hops you control and the client IP is read that many positions to the left of the rightmost entry. `IPGEO_TRUST_FIRST_XFF=true` reads the leftmost entry instead, which is only correct when something you trust rewrites the header for you.
 
-## Performance and Cost
+## Performance and cost
 
 **Caching.** Responses are cached in memory per IP and per module set for `IPGEO_CACHE_TTL_MS`, with a default of 60 seconds. The cache lives inside one runtime instance (an edge isolate with `middleware.ts` on the Edge runtime, a Node.js instance with `proxy.ts`), so it is shared by the requests that instance serves and is not shared across instances or regions. A larger window cuts credit use, at the cost of reacting more slowly when an address changes reputation.
 
@@ -527,7 +527,7 @@ If you run your own reverse proxy in front of the application, set `IPGEO_TRUSTE
 
 **Credits.** Keep the matcher tight. Every static file that reaches the middleware is a lookup you pay for. Switch security rules off where you do not need them and each lookup costs 1 credit instead of 3. `IPGEO_FIELDS` reduces the response payload, though it does not change the credit cost.
 
-## Using the Library Directly
+## Using the library directly
 
 The package root exports the building blocks without pulling `next/server` into your bundle, so you can use them in a Route Handler, a cron job or a server action.
 
@@ -593,7 +593,7 @@ Version 2.0.0 fixes behavior that was wrong rather than merely different, so a f
 
 ## Troubleshooting
 
-### No `x-ipgeo-*` Headers Reach My Application
+### No `x-ipgeo-*` headers reach my application
 
 **Cause:** the middleware never ran, the lookup never happened, or the headers were dropped downstream.
 
@@ -605,7 +605,7 @@ Version 2.0.0 fixes behavior that was wrong rather than merely different, so a f
 4. Set `IPGEO_LOG_LEVEL=debug` and look at the runtime logs for the lookup line.
 5. If you wrote your own middleware around this one, make sure you return `NextResponse.next({ request: { headers: geo.requestHeaders } })`. A bare `NextResponse.next()` discards them.
 
-### Build Fails with `It mustn't be reexported.`
+### Build fails with `It mustn't be reexported.`
 
 **Cause:** `config` was re-exported from the package, as in `export { middleware, config } from 'ipgeolocation-vercel-middleware/middleware'`. Next.js reads the matcher statically at build time and cannot resolve a value that lives in a dependency.
 
@@ -623,19 +623,19 @@ export const config = {
 };
 ```
 
-### TypeScript Cannot Find `ipgeolocation-vercel-middleware/middleware`
+### TypeScript cannot find `ipgeolocation-vercel-middleware/middleware`
 
 **Cause:** `moduleResolution` is set to `node`, which predates package export maps and cannot see subpath exports.
 
 **Fix:** set `"moduleResolution": "bundler"` in `tsconfig.json`, which is what `create-next-app` generates. `node16` and `nodenext` also work.
 
-### Security Rules Do Nothing, and the Logs Mention HTTP 401
+### Security rules do nothing, and the logs mention HTTP 401
 
 **Cause:** the security module needs a paid plan. A free key that asks for it receives HTTP 401.
 
 **Fix:** upgrade at [ipgeolocation.io/pricing](https://ipgeolocation.io/pricing.html), or switch the security rules off and use country rules instead. The middleware retries the lookup without the module so your site keeps working, and it stops asking for five minutes rather than repeating the error on every request. While the module is unavailable, no VPN, proxy, Tor, bot, spam, attacker or threat score rule can fire. Set `IPGEO_REQUIRE_SECURITY=true` if you would rather block traffic than let it through unverified.
 
-### Everything Is Blocked After I Switched on Fail Closed
+### Everything is blocked after I switched on fail closed
 
 **Cause:** In fail-closed mode, any failed lookup becomes a block. An invalid key, an exhausted quota or a network problem takes the whole site down.
 
@@ -647,13 +647,13 @@ curl "https://api.ipgeolocation.io/v3/ipgeo?apiKey=YOUR_KEY&ip=8.8.8.8"
 
 While you investigate, set `IPGEO_FAIL_CLOSED=false` or `IPGEO_ENABLED=false`.
 
-### Redirect Loop after Setting Up Country Redirects
+### Redirect loop after setting up country redirects
 
 **Cause:** in 1.x a target with a trailing slash, such as `{"GB":"/uk/"}`, redirected forever. It can also happen when the target path does not exist and your application rewrites it back.
 
 **Fix:** upgrade to 2.0.0, which normalizes the target and leaves a visitor alone once they are at or below it. Then confirm the target path really exists, and that no `next.config.js` rewrite sends it back to the root.
 
-### Locally I Get No Data, or the Logs Mention a Private Address
+### Locally I get no data, or the logs mention a private address
 
 **Cause:** in `next dev` there is no edge network in front of you, so the request comes from `127.0.0.1`. The API answers HTTP 423 for private and bogon ranges, so the middleware skips the lookup.
 
@@ -663,25 +663,25 @@ While you investigate, set `IPGEO_FAIL_CLOSED=false` or `IPGEO_ENABLED=false`.
 curl -H 'x-forwarded-for: 91.128.103.196' http://localhost:3000/
 ```
 
-### Credit Usage Is Higher than Expected
+### Credit usage is higher than expected
 
 **Cause:** the matcher is too broad, the cache window is too short, or the security module is being requested when you do not need it.
 
 **Fix:** exclude static files and Next.js internals from the matcher, as in the Quick Start. Raise `IPGEO_CACHE_TTL_MS`. Switch off any security rule you are not using, which takes an uncached lookup from 3 credits back to 1. Set `IPGEO_LOG_LEVEL=debug` to see the credits charged per lookup, and check your usage in the [dashboard](https://app.ipgeolocation.io).
 
-### The Wrong Country Is Detected, or Every Visitor Looks the Same
+### The wrong country is detected, or every visitor looks the same
 
 **Cause:** the address being looked up is a proxy rather than the visitor.
 
 **Fix:** log `x-ipgeo-ip` and compare it with the visitor's real address. If it belongs to your own infrastructure, set `IPGEO_TRUSTED_PROXY_COUNT` to the number of proxies you run in front of the application. On Vercel without a custom proxy, leave both `IPGEO_TRUST_FIRST_XFF` and `IPGEO_TRUSTED_PROXY_COUNT` at their defaults.
 
-### Search Engines Stopped Indexing the Site
+### Search engines stopped indexing the site
 
 **Cause:** a crawler was blocked. Country rules and `IPGEO_BLOCK_CLOUD_PROVIDER` both catch crawlers, since they run from datacenter ranges.
 
 **Fix:** keep `IPGEO_ALLOW_KNOWN_GOOD_BOTS=true`, which is the default, so crawlers the API marks as known good survive `IPGEO_BLOCK_BOT`. Be careful with `IPGEO_BLOCK_CLOUD_PROVIDER`, which does not make that distinction. Make sure your block page sends `noindex`, and exclude `robots.txt` and `sitemap.xml` from the matcher.
 
-### Health Checks and Webhooks Are Being Blocked
+### Health checks and webhooks are being blocked
 
 **Cause:** monitoring services and webhook senders run from cloud ranges and from countries your visitors do not use.
 
@@ -700,7 +700,7 @@ npm run build     # ESM, CommonJS and declarations into dist/
 
 Issues and pull requests are welcome at [github.com/ipgeolocation/vercel-middleware](https://github.com/ipgeolocation/vercel-middleware/issues).
 
-## Support and Resources
+## Support and resources
 
 | Resource | Link |
 |---|---|
@@ -716,72 +716,72 @@ Issues and pull requests are welcome at [github.com/ipgeolocation/vercel-middlew
 ## Frequently Asked Questions
 
 <details>
-<summary><strong>Do I Need a Paid Plan to Use This Middleware?</strong></summary>
+<summary><strong>Do I need a paid plan to use this middleware?</strong></summary>
 No. Geolocation headers, country allow and block lists, and country redirects all work on the free plan, which includes 1,000 credits a day, reset at 00:00 UTC. The security rules, which cover VPN, proxy, Tor, relay, bot, spam, attacker and threat score, need a paid plan. The middleware requests the security module only when one of those rules is switched on, so a free key is never asked for something it cannot have.
 </details>
 
 <details>
-<summary><strong>How Many Credits Does Each Request Cost?</strong></summary>
+<summary><strong>How many credits does each request cost?</strong></summary>
 An uncached lookup costs 1 credit with no security rules active, and 3 credits with any of them active, because the security module adds 2 credits to the base lookup. A cached lookup costs nothing. With the default 60-second cache, a visitor who loads ten pages in a minute costs one lookup on that runtime instance. The exact charge for a request is returned in the `X-Credits-Charged` header, which the middleware reports at debug log level.
 </details>
 
 <details>
-<summary><strong>How Much Latency Does This Add?</strong></summary>
+<summary><strong>How much latency does this add?</strong></summary>
 A cached lookup adds no network call. An uncached lookup adds one API round trip from wherever the middleware runs, bounded by `IPGEO_TIMEOUT_MS`, which defaults to 3 seconds. During an API incident, the circuit breaker stops the middleware from spending that timeout on every request.
 </details>
 
 <details>
-<summary><strong>Does It Work outside Vercel?</strong></summary>
+<summary><strong>Does it work outside Vercel?</strong></summary>
 Yes. The middleware uses standard Next.js APIs and the Web Fetch API, so it runs anywhere Next.js middleware runs, including self-hosted Node.js. The only platform-specific part is client IP resolution. Outside Vercel, check which header your proxy sets and configure `IPGEO_TRUSTED_PROXY_COUNT` or `IPGEO_TRUST_FIRST_XFF` accordingly.
 </details>
 
 <details>
-<summary><strong>Does It Work with Next.js 16?</strong></summary>
+<summary><strong>Does it work with Next.js 16?</strong></summary>
 Yes. Next.js 16 renamed `middleware.ts` to `proxy.ts` and expects an exported function named `proxy`, which the package exports alongside `middleware`. Create `proxy.ts` at your project root and re-export `proxy` from it.
 </details>
 
 <details>
-<summary><strong>Can a Visitor Fake the Geolocation Headers?</strong></summary>
+<summary><strong>Can a visitor fake the geolocation headers?</strong></summary>
 Not through these headers. Every inbound header that uses your prefix is removed before the request continues, on every path, including those where no lookup runs. What a visitor can still do is use a VPN or a proxy to change which country the API sees, which is what the security rules are for.
 </details>
 
 <details>
-<summary><strong>Why Is There No Country for Some Visitors?</strong></summary>
+<summary><strong>Why is there no country for some visitors?</strong></summary>
 Either no usable client IP was present, or the lookup did not complete. In both cases the request passes through with no geo headers, so write your application to treat a missing header as unknown rather than assuming a default country. Set `IPGEO_FAIL_CLOSED=true` if an unknown visitor should be blocked instead.
 </details>
 
 <details>
-<summary><strong>Is the Cache Shared between Requests and Regions?</strong></summary>
+<summary><strong>Is the cache shared between requests and regions?</strong></summary>
 The cache lives in memory inside one runtime instance (an edge isolate with `middleware.ts` on the Edge runtime, a Node.js instance with `proxy.ts`), so it is shared by the requests that instance serves and is not shared across instances, regions or a new deployment. That is the correct trade-off for middleware, where an external cache would add the latency the cache is meant to remove. Raise `IPGEO_CACHE_TTL_MS` if you want fewer lookups per instance.
 </details>
 
 <details>
-<summary><strong>Can I Use Both a Country Allow List and a Block List?</strong></summary>
+<summary><strong>Can I use both a country allow list and a block list?</strong></summary>
 Yes. The allow list is evaluated first, then the block list, so a country missing from the allow list is blocked even if it is not on the block list. Most setups need only one of the two.
 </details>
 
 <details>
-<summary><strong>Will Blocking Bots Hurt My Search Ranking?</strong></summary>
+<summary><strong>Will blocking bots hurt my search ranking?</strong></summary>
 It should not, as long as `IPGEO_ALLOW_KNOWN_GOOD_BOTS` stays at its default of `true`, which keeps crawlers the API identifies as known good. Take more care with `IPGEO_BLOCK_CLOUD_PROVIDER`, because crawlers run from datacenter ranges and that rule does not separate good from bad. Keep `robots.txt` and `sitemap.xml` out of the matcher, and send `noindex` from the block page.
 </details>
 
 <details>
-<summary><strong>Can I Test the Rules without Affecting Real Traffic?</strong></summary>
+<summary><strong>Can I test the rules without affecting real traffic?</strong></summary>
 Yes. Vercel keeps environment variables separate for Production, Preview and Development, so switch the rules on for Preview first. `IPGEO_ENABLED=false` turns everything off without a redeploy of your code, and `IPGEO_BYPASS_TOKEN` lets you reach the site while a rule is active.
 </details>
 
 <details>
-<summary><strong>Does It Support IPv6?</strong></summary>
+<summary><strong>Does it support IPv6?</strong></summary>
 Yes. IPv6 addresses are validated and normalized, including bracketed forms with a port, zone indexes and IPv4-mapped addresses, and the API resolves IPv6 the same way it resolves IPv4.
 </details>
 
 <details>
-<summary><strong>Can I Add My Own Rules on Top of It?</strong></summary>
+<summary><strong>Can I add my own rules on top of it?</strong></summary>
 Yes. Use `evaluateIpGeolocation` or `withIpGeolocation`, both shown in the composing section above. They return the decision and the prepared request headers so your own logic runs in the same middleware without losing the geo data.
 </details>
 
 <details>
-<summary><strong>How Do I Get an API Key?</strong></summary>
+<summary><strong>How do I get an API key?</strong></summary>
 Sign up at <a href="https://app.ipgeolocation.io/signup">app.ipgeolocation.io/signup</a> and copy the key from your dashboard. The free plan needs no card. Keep the key in an environment variable and never in client-side code, because the API authenticates with the key as a query parameter.
 </details>
 
