@@ -22,11 +22,11 @@ because several defaults changed.
   `includeSecurity: true` or `include: ['security']` when you want it.
 - `lookupIpGeolocation` rejects private, loopback and bogon addresses before
   calling the API, because the API answers HTTP 423 for them. Pass
-  `allowPrivateIp: true` to restore the old behaviour.
+  `allowPrivateIp: true` to restore the old behavior.
 - `getClientIp` validates the address and ignores private ranges by default.
   It returns `null` where 1.0.0 returned `127.0.0.1` during local development.
 - Country redirects keep the requested path and query string by default. Set
-  `IPGEO_REDIRECT_PRESERVE_PATH=false` for the 1.0.0 behaviour.
+  `IPGEO_REDIRECT_PRESERVE_PATH=false` for the 1.0.0 behavior.
 - When `IPGEO_ALLOWED_COUNTRIES` is set and the country cannot be determined,
   the request is blocked. Set `IPGEO_ALLOW_UNKNOWN_COUNTRY=true` to allow it.
 - Country blocks now include `?reason=country` in the block URL.
@@ -72,7 +72,7 @@ because several defaults changed.
 - Inbound `x-ipgeo-*` headers are removed on every path. In 1.0.0 a visitor
   could send `x-ipgeo-country` and the application had no way to tell.
 - A redirect target with a trailing slash, such as `{"GB":"/uk/"}`, caused an
-  endless redirect loop. Targets are normalised and loops are detected.
+  endless redirect loop. Targets are normalized and loops are detected.
 - Redirect targets pointing at another origin are rejected, so a mistyped
   variable cannot turn the middleware into an open redirect.
 - The default matcher skipped every path starting with `blocked`, including
