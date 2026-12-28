@@ -280,19 +280,19 @@ A header is set only when the API returned a value for it, so a missing header m
 | `x-ipgeo-asn` | `AS1257` | No |
 | `x-ipgeo-asn-organization` | `Tele2 Sverige AB` | No |
 | `x-ipgeo-company` | `Tele2 Sverige AB` | No |
-| `x-ipgeo-threat-score` | `80` | Yes |
-| `x-ipgeo-is-vpn` | `true` | Yes |
+| `x-ipgeo-threat-score` | `0` | Yes |
+| `x-ipgeo-is-vpn` | `false` | Yes |
 | `x-ipgeo-is-proxy` | `false` | Yes |
 | `x-ipgeo-is-residential-proxy` | `false` | Yes |
 | `x-ipgeo-is-tor` | `false` | Yes |
 | `x-ipgeo-is-relay` | `false` | Yes |
-| `x-ipgeo-is-anonymous` | `true` | Yes |
+| `x-ipgeo-is-anonymous` | `false` | Yes |
 | `x-ipgeo-is-bot` | `false` | Yes |
 | `x-ipgeo-is-known-good-bot` | `false` | Yes |
 | `x-ipgeo-is-spam` | `false` | Yes |
 | `x-ipgeo-is-known-attacker` | `false` | Yes |
-| `x-ipgeo-is-cloud-provider` | `true` | Yes |
-| `x-ipgeo-cloud-provider-name` | `Packethub S.A.` | Yes |
+| `x-ipgeo-is-cloud-provider` | `false` | Yes |
+| `x-ipgeo-cloud-provider-name` | Not set for this address | Yes |
 
 Rename the prefix with `IPGEO_HEADER_PREFIX` if `x-ipgeo` clashes with something in your stack.
 
@@ -328,7 +328,7 @@ Each of these needs the security module, which requires a paid plan and raises a
 | Variable | Type | Default | Description |
 |---|---|---|---|
 | `IPGEO_BLOCK_VPN` | boolean | `false` | Block VPN exit nodes |
-| `IPGEO_BLOCK_PROXY` | boolean | `false` | Block datacenter and anonymous proxies |
+| `IPGEO_BLOCK_PROXY` | boolean | `false` | Block every address the API flags as a proxy (`is_proxy`) |
 | `IPGEO_BLOCK_RESIDENTIAL_PROXY` | boolean | `false` | Block residential proxy networks |
 | `IPGEO_BLOCK_TOR` | boolean | `false` | Block Tor exit nodes |
 | `IPGEO_BLOCK_RELAY` | boolean | `false` | Block relay networks such as iCloud Private Relay |
